@@ -1,0 +1,36 @@
+server:
+  servlet:
+    context-path: /api/v1
+spring:
+  application:
+    name: hospital-management
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+#  sql:
+#    init:
+#      mode: ALWAYS
+#      data-locations: classpath:data.sql
+  jpa:
+#    defer-datasource-initialization: true
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        default_schema: hospitalmanagement
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: ${OAUTH_GITHUB_CLIENT_ID}
+            client-secret: ${OAUTH_GITHUB_CLIENT_SECRET}
+          google:
+            client-id: ${OAUTH_GOOGLE_CLIENT_ID}
+            client-secret: ${OAUTH_GOOGLE_CLIENT_SECRET}
+
+jwt:
+  secretKey: lrj939ueoilkdjfljkaorniau99yashro2pqkef933ofiuoiewrekwnksadfhpiwru093403984029jaoifalkfjadksfpwiery
